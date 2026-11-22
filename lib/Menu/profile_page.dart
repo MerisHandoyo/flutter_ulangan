@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
-  ProfilePage({super.key});
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,13 +21,26 @@ class ProfilePage extends StatelessWidget {
               'Rizqi Handoyo Nitimulyo',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
+            SizedBox(height: 5),
             Text(
               '11 PPLG 1 / 31',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
+            SizedBox(height: 15),
+            Divider(indent: 24, endIndent: 24),
+            SizedBox(height: 15),
             Text(
-              'Bio: Makanan dan klub',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              'Tentang Saya',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                'Siswa SMK Raden Umar Said Kudus jurusan PPLG',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Colors.grey),
+              ),
             ),
             SizedBox(height: 20),
             Padding(

@@ -27,15 +27,15 @@ class FeatPage extends StatelessWidget {
                 return Center(child: CircularProgressIndicator());
               }
 
-              if (controller.listMakanan.isEmpty) {
+              if (controller.listTeams.isEmpty) {
                 return Center(child: Text("Data klub tidak tersedia"));
               }
 
               return ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: controller.listMakanan.length,
+                itemCount: controller.listTeams.length,
                 itemBuilder: (context, index) {
-                  final makanan = controller.listMakanan[index];
+                  final team = controller.listTeams[index];
                   return Container(
                     width: 150,
                     margin: EdgeInsets.only(left: 10),
@@ -44,11 +44,11 @@ class FeatPage extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Image.network(
-                              makanan.strBadge,
+                              team.strBadge,
                               width: double.infinity,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.fill,
                               errorBuilder: (context, error, stackTrace) {
-                                return Icon(Icons.fastfood);
+                                return Icon(Icons.sports_football);
                               },
                             ),
                           ),
@@ -56,8 +56,8 @@ class FeatPage extends StatelessWidget {
                             padding: EdgeInsets.all(8),
                             child: Column(
                               children: [
-                                Text(makanan.strTeam),
-                                Text(makanan.strStadium),
+                                Text(team.strTeam),
+                                Text(team.strStadium),
                               ],
                             ),
                           ),

@@ -5,21 +5,21 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class TeamController extends GetxController {
-  RxList<Team> listMakanan = <Team>[].obs;
+  RxList<Team> listTeams= <Team>[].obs;
   RxBool isLoading = true.obs;
 
   @override
   void onInit() {
     super.onInit();
-    getMakanan();
+    getTeams();
   }
 
-  Future<void> getMakanan() async {
+  Future<void> getTeams() async {
     try {
       isLoading.value = true;
 
       final url = Uri.parse(
-        'https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?',
+        'https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League',
       );
 
       final response = await http.get(url);
@@ -27,9 +27,9 @@ class TeamController extends GetxController {
       if (response.statusCode == 200) {
         Map<String, dynamic> data = jsonDecode(response.body);
 
-        List<dynamic> products = data['products'];
+        List<dynamic> products = data['teams'];
 
-        listMakanan.assignAll(
+        listTeams.assignAll(
           products.map((item) => Team.fromJson(item)).toList(),
         );
       } else {
@@ -40,9 +40,5 @@ class TeamController extends GetxController {
     } finally {
       isLoading.value = false;
     }
-  }
-
-  void removeMakanan(int index) {
-    listMakanan.removeAt(index);
   }
 }
