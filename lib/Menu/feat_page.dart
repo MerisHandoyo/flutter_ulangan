@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ulangan/controller/team_controller.dart';
-import 'package:flutter_ulangan/models/team_model.dart';
 import 'package:get/get.dart';
 
 class FeatPage extends StatelessWidget {
