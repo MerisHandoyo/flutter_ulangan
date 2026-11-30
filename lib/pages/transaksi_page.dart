@@ -6,14 +6,14 @@ import 'package:get/get.dart';
 class TransaksiPage extends StatelessWidget {
   TransaksiPage({super.key});
 
-  final controller = Get.put(TransaksiController());
+  final controller = Get.find<TransaksiController>();
 
   @override
   Widget build(BuildContext context) {
     final MakananModel makanan = Get.arguments;
 
     return Scaffold(
-      appBar: AppBar(title: Text("Transaksi Pembelian"), centerTitle: true),
+      appBar: AppBar(title: Text("Detail Makanan"), centerTitle: true),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,53 +74,28 @@ class TransaksiPage extends StatelessWidget {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () {
-                        if (controller.jumlah.value <= 0) {
+                        int jumlahDitambahkan = controller.jumlah.value;
+                        bool berhasil = controller.prosesTambahKeranjang(
+                          makanan,
+                        );
+                        if (berhasil) {
+                          Get.back();
+                          Get.snackbar(
+                            "Berhasil!",
+                            "$jumlahDitambahkan ${makanan.namaMakanan} ditambahkan ke keranjang",
+                            snackPosition: SnackPosition.TOP,
+                            backgroundColor: Colors.green,
+                            colorText: Colors.white,
+                          );
+                        } else {
                           Get.snackbar(
                             "Peringatan",
                             "Jumlah pembelian harus lebih dari 0",
+                            snackPosition: SnackPosition.TOP,
                           );
-                        } else {
-                          controller.hitungTotal(makanan.hargaMakanan);
                         }
                       },
-                      child: Text("Bayar"),
-                    ),
-                  ),
-                  SizedBox(height: 20),
-                  Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Obx(
-                        () => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Rincian Pembayaran",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Divider(),
-                            Text(
-                              "Subtotal: ${controller.formatRupiah(controller.subtotal.value)}",
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              "PPN 5%: ${controller.formatRupiah(controller.ppn.value)}",
-                            ),
-                            Divider(),
-                            Text(
-                              "Total Bayar: ${controller.formatRupiah(controller.totalBayar.value)}",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.green,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      child: Text("Tambahkan ke Keranjang"),
                     ),
                   ),
                 ],

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ulangan/controller/transaksi_controller.dart';
 import 'package:flutter_ulangan/routes.dart';
 import 'package:get/get.dart';
 
 void main() {
+  Get.put(TransaksiController());
   runApp(const MyApp());
 }
 
